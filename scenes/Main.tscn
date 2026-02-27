@@ -1,14 +1,66 @@
 [gd_scene format=3 uid="uid://dsyfep1odrxje"]
 
 [ext_resource type="PackedScene" uid="uid://ds60n6krsavle" path="res://scenes/Ground.tscn" id="1_elqb8"]
+[ext_resource type="PackedScene" uid="uid://dvlyhuf4uyjqv" path="res://scenes/Player.tscn" id="2_rvslj"]
+[ext_resource type="Script" uid="uid://bfb2vbhgj8s0w" path="res://scenes/ObjectiveArea.gd" id="3_rarhs"]
+[ext_resource type="Texture2D" uid="uid://cirwssqa1y3jv" path="res://assets/fasilkom.png" id="4_vcsgt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c01mt"]
+size = Vector2(91.5, 85)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rarhs"]
+font_size = 20
 
 [node name="Root" type="Node2D" unique_id=918599496]
 
 [node name="Ground" parent="." unique_id=673580990 instance=ExtResource("1_elqb8")]
-position = Vector2(296, 324)
+position = Vector2(52, 607)
 
 [node name="Ground2" parent="." unique_id=1551337937 instance=ExtResource("1_elqb8")]
-position = Vector2(856, 324)
+position = Vector2(403, 539)
+
+[node name="Ground8" parent="." unique_id=511821820 instance=ExtResource("1_elqb8")]
+position = Vector2(970, 611)
+
+[node name="Ground7" parent="." unique_id=2069444409 instance=ExtResource("1_elqb8")]
+position = Vector2(616, 466)
+rotation = -1.5707964
+
+[node name="Ground4" parent="." unique_id=420208874 instance=ExtResource("1_elqb8")]
+position = Vector2(807, 231)
+
+[node name="Ground6" parent="." unique_id=1414540675 instance=ExtResource("1_elqb8")]
+position = Vector2(904, 68)
+
+[node name="Ground5" parent="." unique_id=259859728 instance=ExtResource("1_elqb8")]
+position = Vector2(454, 157)
 
 [node name="Ground3" parent="." unique_id=1648397147 instance=ExtResource("1_elqb8")]
-position = Vector2(576, 394)
+position = Vector2(-9, 340)
+
+[node name="Player" parent="." unique_id=572717954 instance=ExtResource("2_rvslj")]
+position = Vector2(51, 510)
+
+[node name="ObjectiveArea" type="Area2D" parent="." unique_id=702405537]
+position = Vector2(849, 500)
+script = ExtResource("3_rarhs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObjectiveArea" unique_id=150844627]
+position = Vector2(1, 32)
+shape = SubResource("RectangleShape2D_c01mt")
+
+[node name="Fasilkom" type="Sprite2D" parent="ObjectiveArea" unique_id=1315135283]
+position = Vector2(1, 31.999994)
+scale = Vector2(0.61333334, 0.54838717)
+texture = ExtResource("4_vcsgt")
+
+[node name="Label" type="Label" parent="." unique_id=1963048825]
+offset_left = 691.0
+offset_top = 276.0
+offset_right = 1107.0
+offset_bottom = 381.0
+label_settings = SubResource("LabelSettings_rarhs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="ObjectiveArea" to="ObjectiveArea" method="_on_body_entered"]

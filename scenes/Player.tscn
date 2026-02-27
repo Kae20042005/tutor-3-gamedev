@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dvlyhuf4uyjqv"]
+
+[ext_resource type="Script" uid="uid://ccnt6deyykprd" path="res://scenes/Player.gd" id="1_v6fml"]
+[ext_resource type="Texture2D" uid="uid://frwcqhlecb58" path="res://assets/kenney_platformercharacters/PNG/Player/Poses/player_duck.png" id="2_qu4a1"]
+[ext_resource type="Texture2D" uid="uid://dabdx15lfberv" path="res://assets/kenney_platformercharacters/PNG/Player/Poses/player_stand.png" id="3_70d11"]
+[ext_resource type="Texture2D" uid="uid://bn05fp5xk20uh" path="res://assets/kenney_platformercharacters/PNG/Player/Poses/player_slide.png" id="3_cw2d6"]
+[ext_resource type="Texture2D" uid="uid://wd5e66o8xb3j" path="res://assets/kenney_platformercharacters/PNG/Player/Poses/player_fall.png" id="4_70d11"]
+[ext_resource type="Texture2D" uid="uid://4llywo7pd8pp" path="res://assets/kenney_platformercharacters/PNG/Player/Poses/player_jump.png" id="4_cw2d6"]
+[ext_resource type="Texture2D" uid="uid://cpv0qxx81v0m3" path="res://assets/kenney_platformercharacters/PNG/Player/Poses/player_walk1.png" id="5_khinc"]
+[ext_resource type="Texture2D" uid="uid://cb35q5fr1bcmy" path="res://assets/kenney_platformercharacters/PNG/Player/Poses/player_walk2.png" id="8_khinc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6fml"]
+size = Vector2(63, 98)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_70d11"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qu4a1")
+}],
+"loop": true,
+"name": &"crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_cw2d6")
+}],
+"loop": true,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_70d11")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_70d11")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cw2d6")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_khinc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_khinc")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khinc"]
+size = Vector2(63, 86)
+
+[node name="Player" type="CharacterBody2D" unique_id=572717954]
+script = ExtResource("1_v6fml")
+
+[node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=346632337]
+position = Vector2(0.5, 8)
+shape = SubResource("RectangleShape2D_v6fml")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1324899231]
+sprite_frames = SubResource("SpriteFrames_70d11")
+animation = &"crouch"
+frame_progress = 0.32505026
+
+[node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=367443417]
+position = Vector2(0.5, 14)
+shape = SubResource("RectangleShape2D_khinc")
