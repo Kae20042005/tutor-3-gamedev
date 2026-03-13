@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cmss3l1xnl8yo"]
+
+[ext_resource type="Texture2D" uid="uid://b7b4lrn7leekf" path="res://assets/spritesheet_speaker.png" id="1_8rf17"]
+[ext_resource type="AudioStream" uid="uid://q5us7thvt5fw" path="res://assets/assets_sound_bgm.wav" id="2_fklqs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fklqs"]
+atlas = ExtResource("1_8rf17")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37fbv"]
+atlas = ExtResource("1_8rf17")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5sv7i"]
+atlas = ExtResource("1_8rf17")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05xiv"]
+atlas = ExtResource("1_8rf17")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mlfsg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fklqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37fbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5sv7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05xiv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Speaker" type="AnimatedSprite2D" unique_id=1237435912]
+sprite_frames = SubResource("SpriteFrames_mlfsg")
+autoplay = "default"
+frame_progress = 0.08848913
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=633523093]
+stream = ExtResource("2_fklqs")
+autoplay = true

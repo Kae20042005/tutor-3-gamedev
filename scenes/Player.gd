@@ -23,7 +23,6 @@ func _ready() -> void:
 
 # Function to keep the animation assignment.
 func animate() -> void:
-	animated_sprite_2d.flip_h = velocity.x < 0
 	
 	if is_dashing:
 		animated_sprite_2d.play("dash")
@@ -84,12 +83,15 @@ func _physics_process(delta):
 		if Input.is_action_just_pressed("ui_left") and Time.get_ticks_msec() - last_pressed_left < double_time:
 			start_dash(-1)
 		last_pressed_left = Time.get_ticks_msec()
+		animated_sprite_2d.flip_h = true
 
 	elif Input.is_action_pressed("ui_right"):
 		velocity.x = walk_speed * current_speed
 		if Input.is_action_just_pressed("ui_right") and Time.get_ticks_msec() - last_pressed_right < double_time:
 			start_dash(1)
 		last_pressed_right = Time.get_ticks_msec()
+		animated_sprite_2d.flip_h = false
+		
 	else:
 		velocity.x = 0
 		

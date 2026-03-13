@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dgaarurxvl5kc"]
+
+[ext_resource type="Texture2D" uid="uid://fx03121gj2lu" path="res://assets/player_tilesheet.png" id="1_ycoi1"]
+
+[sub_resource type="GDScript" id="GDScript_ycoi1"]
+script/source = "extends CharacterBody2D
+
+@export var SPEED := 200
+@export var JUMP_SPEED := -400
+@export var GRAVITY := 1200
+@onready var animplayer = $AnimatedSprite2D
+
+const UP = Vector2(0,-1)
+
+func _get_input():
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = JUMP_SPEED
+
+  # Get the input direction and handle the movement/deceleration.
+  # As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis(\"ui_left\", \"ui_right\")
+	var animation = \"idle\"
+	if direction:
+		animation = \"walk_right\"
+		velocity.x = direction * SPEED
+		if direction>0:
+			animplayer.flip_h = false
+		else:
+			animplayer.flip_h = true
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		
+	animplayer.play(animation)
+	
+	move_and_slide()
+\"stream\"
+
+func _physics_process(delta: float) -> void:
+	velocity.y += delta*GRAVITY
+	_get_input()
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qbbn2"]
+size = Vector2(72, 107)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbbn2"]
+atlas = ExtResource("1_ycoi1")
+region = Rect2(0, 0, 80, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rerkr"]
+atlas = ExtResource("1_ycoi1")
+region = Rect2(0, 110, 80, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsgri"]
+atlas = ExtResource("1_ycoi1")
+region = Rect2(80, 110, 80, 110)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dqnbv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qbbn2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rerkr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsgri")
+}],
+"loop": true,
+"name": &"walk_right",
+"speed": 7.0
+}]
+
+[node name="PlayerAnimated" type="CharacterBody2D" unique_id=277714806]
+script = SubResource("GDScript_ycoi1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=665386679]
+position = Vector2(-2, 3.5)
+shape = SubResource("RectangleShape2D_qbbn2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=177059741]
+sprite_frames = SubResource("SpriteFrames_dqnbv")
+animation = &"idle"

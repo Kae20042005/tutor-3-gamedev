@@ -67,7 +67,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khinc"]
-size = Vector2(63, 86)
+size = Vector2(63, 60)
 
 [node name="Player" type="CharacterBody2D" unique_id=572717954]
 script = ExtResource("1_v6fml")
@@ -82,5 +82,7 @@ animation = &"crouch"
 frame_progress = 0.32505026
 
 [node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=367443417]
-position = Vector2(0.5, 14)
+position = Vector2(0.5, 27)
 shape = SubResource("RectangleShape2D_khinc")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=166281645]

@@ -1,9 +1,13 @@
-[gd_scene format=3 uid="uid://dsyfep1odrxje"]
+[gd_scene format=4 uid="uid://dpluldyuxbksk"]
 
-[ext_resource type="PackedScene" uid="uid://ds60n6krsavle" path="res://scenes/Ground.tscn" id="1_elqb8"]
 [ext_resource type="PackedScene" uid="uid://dvlyhuf4uyjqv" path="res://scenes/Player.tscn" id="2_rvslj"]
 [ext_resource type="Script" uid="uid://bfb2vbhgj8s0w" path="res://scenes/ObjectiveArea.gd" id="3_rarhs"]
 [ext_resource type="Texture2D" uid="uid://cirwssqa1y3jv" path="res://assets/fasilkom.png" id="4_vcsgt"]
+[ext_resource type="Texture2D" uid="uid://w5fl36wyiimy" path="res://assets/spritesheet_gr_snow.png" id="5_c01mt"]
+[ext_resource type="PackedScene" uid="uid://cmss3l1xnl8yo" path="res://scenes/Speaker.tscn" id="5_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://doguwyunjd8fd" path="res://scenes/Button.tscn" id="6_c01mt"]
+[ext_resource type="Texture2D" uid="uid://br4v3w0cs0ivn" path="res://assets/spikes.png" id="7_nxtc6"]
+[ext_resource type="Script" uid="uid://bvgb0daup6dwy" path="res://scenes/WorldBorder.gd" id="8_jlsqs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c01mt"]
 size = Vector2(91.5, 85)
@@ -11,38 +15,63 @@ size = Vector2(91.5, 85)
 [sub_resource type="LabelSettings" id="LabelSettings_rarhs"]
 font_size = 20
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nxtc6"]
+texture = ExtResource("5_c01mt")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, 1.4519958, 52.756004, -39.204002, 35.33201, -64, -0.48400116)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 4.356003, 34.364, 38.236, -6.292, 55.659996, -64, 64)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, -20.812004)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, -19.844002, -64, 64)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 10.163994, -64, 9.196007)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 10.163994, -64, 9.196007)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 10.163994, -64, 9.196007)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 10.163994, -64, 9.196007)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, 64, 64, 64, -64, 64)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, 64, 64, -64, 64, 64, -64, 64)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSet" id="TileSet_jlsqs"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_nxtc6")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlsqs"]
+size = Vector2(128, 108)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_q8u5g"]
+
 [node name="Root" type="Node2D" unique_id=918599496]
-
-[node name="Ground" parent="." unique_id=673580990 instance=ExtResource("1_elqb8")]
-position = Vector2(52, 607)
-
-[node name="Ground2" parent="." unique_id=1551337937 instance=ExtResource("1_elqb8")]
-position = Vector2(403, 539)
-
-[node name="Ground8" parent="." unique_id=511821820 instance=ExtResource("1_elqb8")]
-position = Vector2(970, 611)
-
-[node name="Ground7" parent="." unique_id=2069444409 instance=ExtResource("1_elqb8")]
-position = Vector2(616, 466)
-rotation = -1.5707964
-
-[node name="Ground4" parent="." unique_id=420208874 instance=ExtResource("1_elqb8")]
-position = Vector2(807, 231)
-
-[node name="Ground6" parent="." unique_id=1414540675 instance=ExtResource("1_elqb8")]
-position = Vector2(904, 68)
-
-[node name="Ground5" parent="." unique_id=259859728 instance=ExtResource("1_elqb8")]
-position = Vector2(454, 157)
-
-[node name="Ground3" parent="." unique_id=1648397147 instance=ExtResource("1_elqb8")]
-position = Vector2(-9, 340)
 
 [node name="Player" parent="." unique_id=572717954 instance=ExtResource("2_rvslj")]
 position = Vector2(51, 510)
 
 [node name="ObjectiveArea" type="Area2D" parent="." unique_id=702405537]
-position = Vector2(849, 500)
+position = Vector2(1400, 490)
 script = ExtResource("3_rarhs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ObjectiveArea" unique_id=150844627]
@@ -55,12 +84,45 @@ scale = Vector2(0.61333334, 0.54838717)
 texture = ExtResource("4_vcsgt")
 
 [node name="Label" type="Label" parent="." unique_id=1963048825]
-offset_left = 691.0
-offset_top = 276.0
-offset_right = 1107.0
-offset_bottom = 381.0
+offset_left = 1191.0
+offset_top = 271.0
+offset_right = 1607.0
+offset_bottom = 376.0
 label_settings = SubResource("LabelSettings_rarhs")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1096016877]
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAAAAAkAAAAHAAEAAAABAAkAAAAHAAEAAAACAAkAAAAHAAEAAAADAAkAAAAHAAEAAAAEAAkAAAABAAAAAAAEAAgAAAAGAAEAAAAFAAgAAAAHAAEAAAAGAAgAAAAHAAEAAAAHAAgAAAAHAAEAAAABAAUAAAAHAAEAAAAAAAUAAAAHAAEAAAD//wUAAAAHAAEAAAD+/wUAAAAGAAEAAAAFAAMAAAAGAAEAAAAGAAMAAAAHAAEAAAAHAAMAAAAHAAEAAAAIAAMAAAAHAAEAAAACAAUAAAAIAAEAAAAJAAQAAAABAAAAAAAJAAUAAAABAAAAAAAJAAYAAAABAAAAAAAJAAcAAAABAAAAAAAJAAgAAAABAAAAAAAIAAgAAAAHAAEAAAAFAAkAAAABAAAAAAAGAAkAAAABAAAAAAAHAAkAAAABAAAAAAAIAAkAAAABAAAAAAAJAAkAAAABAAAAAAAKAAkAAAAHAAEAAAALAAkAAAAHAAEAAAAMAAkAAAAHAAEAAAANAAkAAAAHAAEAAAAOAAkAAAAHAAEAAAAPAAkAAAAHAAEAAAAQAAkAAAAHAAEAAAARAAkAAAAHAAEAAAASAAkAAAAHAAEAAAATAAkAAAAHAAEAAAAUAAkAAAAHAAEAAAAVAAkAAAAHAAEAAAAWAAkAAAAIAAEAAAAKAAMAAAAIAAEAAAAJAAMAAAAHAAEAAAAKAAEAAAAIAAEAAAAJAAEAAAAHAAEAAAAIAAEAAAAHAAEAAAAHAAEAAAABAAAAAAAHAAAAAAABAAAAAAAHAP//AAABAAAAAAAHAP7/AAABAAAAAAAHAP3/AAABAAAAAAAHAPz/AAABAAAAAAAHAPv/AAABAAAAAAADAAAAAAAIAAEAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAACAAAAAAAHAAEAAAA=")
+tile_set = SubResource("TileSet_jlsqs")
+
+[node name="Speaker" parent="." unique_id=1237435912 instance=ExtResource("5_vcsgt")]
+position = Vector2(-71, 279)
+scale = Vector2(3, 3)
+frame_progress = 0.69653326
+
+[node name="Button" parent="." unique_id=562474278 instance=ExtResource("6_c01mt")]
+position = Vector2(59, -32)
+scale = Vector2(0.5, 0.5)
+
+[node name="Spike" type="StaticBody2D" parent="." unique_id=312172758]
+position = Vector2(659, 160)
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Spike" unique_id=1444005164]
+texture = ExtResource("7_nxtc6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spike" unique_id=1528932164]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_jlsqs")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1399746833]
+position = Vector2(647, 911)
+script = ExtResource("8_jlsqs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1151981451]
+shape = SubResource("WorldBoundaryShape2D_q8u5g")
+
 [connection signal="body_entered" from="ObjectiveArea" to="ObjectiveArea" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

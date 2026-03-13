@@ -11,3 +11,24 @@ Dalam program ini crouching diimplementasikan dengan menambah line of code baru,
 
 ## Animation
 Untuk animasi dalam program ini menggunakan `Sprite2DAnimated` pada karakter. Lalu, setiap animasi akan di assign sesuai dengan action in game pada fungsi `animate`.
+
+# Tutorial 5 - Assets Creation & Integration
+
+## Objek baru dengan spritesheet
+Objek baru yang ditambahkan kedalam permainan adalah Speaker yang spritesheetnya dibuat menggunakan [PiskelApp](https://www.piskelapp.com/).
+
+## Menambahkan audio SFX
+Audio SFX yang ditambahkan adalah audio button pressed yang diambil dari [freesound.org](https://freesound.org/). Berikut adalah link menuju audio yang digunakan, [link sfx button](https://freesound.org/people/Jofae/sounds/367852/).
+
+## Musik latar
+Musik latar yang digunakan adalah musik yang diberikan pada tutorial 5.
+
+## Implementasi interaksi antara objek baru dengan pemain
+Ketika pemain menginjak button, maka akan muncul sfx button dipencet dan menurunkan obstacle `spike` yang menghalangi jalan dalam permainan.
+
+## Implementasi audio feedback dari interaksi player dengan objek baru
+Ketika pemain menginjak button maka akan ada sound effect yang dimainkan.
+
+## Implementasi tambahan
+- Ketika pemain menjauhi asal suara, yang ditandai dengan `sprite speaker`, suara juga akan mengecil.
+- Implementasi interaksi suatu scene yang ada dibuat diluar scene `main` yang dapat menghilangkan suatu objek dalam scenen `main`
